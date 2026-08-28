@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Academic homepage of Zhu Zi-hao, Postdoctoral Researcher in Pharmacognosy at Naval Medical University.">
+  <meta name="author" content="Zhu Zi-hao">
+  <title>Zhu Zi-hao</title>
+  <style>
+    :root{
+      --ink:#25282b;
+      --muted:#68707a;
+      --light:#8a8a8a;
+      --line:#e3e7eb;
+      --link:#1f5f99;
+      --link-hover:#174a78;
+      --paper:#fff;
+      --soft:#f7f7f7;
+      --max:1000px;
+      --side:190px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:var(--paper);
+      color:var(--ink);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      font-size:15px;
+      line-height:1.64;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+    a{
+      color:var(--link);
+      text-decoration:none;
+    }
+    a:hover{
+      color:var(--link-hover);
+      text-decoration:underline;
+    }
+    img{max-width:100%;display:block}
+    .page{
+      width:min(var(--max),calc(100% - 34px));
+      margin:0 auto;
+    }
+
+    /* Minimal navigation, closer to a research homepage than a product site */
+    .topbar{
+      border-bottom:1px solid #efefef;
+      background:rgba(255,255,255,.97);
+      position:sticky;
+      top:0;
+      z-index:20;
+    }
+    .nav{
+      min-height:52px;
+      display:flex;
+      justify-content:flex-end;
+      align-items:center;
+      gap:23px;
+      font-size:13.5px;
+      white-space:nowrap;
+    }
+    .nav a{
+      color:#3d3d3d;
+      text-decoration:none;
+    }
+    .nav a:hover{color:var(--link)}
+    .nav .home{
+      margin-right:auto;
+      font-weight:650;
+      color:#1f1f1f;
+      letter-spacing:.01em;
+    }
+
+    .shell{
+      display:grid;
+      grid-template-columns:var(--side) minmax(0,1fr);
+      gap:42px;
+      padding:38px 0 56px;
+      align-items:start;
+    }
+
+    /* Left profile */
+    .profile{
+      position:sticky;
+      top:82px;
+    }
+    .portrait{
+      width:154px;
+      height:202px;
+      object-fit:cover;
+      object-position:center 15%;
+      border-radius:3px;
+      box-shadow:0 0 0 1px rgba(0,0,0,.08);
+      margin-bottom:16px;
+    }
+    .profile h1{
+      color:#1f5f99;
+      font-size:26px;
+      line-height:1.14;
+      margin:0 0 8px;
+      font-weight:650;
+      letter-spacing:-.025em;
+    }
+    .profile .position{
+      font-size:14.5px;
+      line-height:1.48;
+      margin-bottom:9px;
+      color:#353535;
+    }
+    .profile .affiliation,
+    .profile .location,
+    .profile .email{
+      color:var(--muted);
+      font-size:13.5px;
+      line-height:1.5;
+      margin:5px 0;
+    }
+    .profile .quicklinks{
+      margin-top:13px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:4px 10px;
+      font-size:13.5px;
+    }
+    .profile .quicklinks .disabled{
+      color:#aaa;
+      cursor:default;
+    }
+
+    /* Main content */
+    .content{min-width:0}
+    section{
+      margin-bottom:34px;
+      scroll-margin-top:76px;
+    }
+    h2{
+      color:#1f5f99;
+      font-size:22px;
+      font-weight:650;
+      line-height:1.25;
+      margin:0 0 14px;
+      padding-bottom:7px;
+      border-bottom:1px solid var(--line);
+      letter-spacing:-.02em;
+    }
+    h3{
+      margin:0;
+      font-size:16px;
+      line-height:1.42;
+      font-weight:650;
+    }
+    p{margin:0 0 12px}
+    .muted{color:var(--muted)}
+    .small{font-size:13.5px}
+
+    .about p{
+      max-width:760px;
+      text-align:justify;
+      text-justify:inter-word;
+    }
+    .subhead{
+      font-size:16px;
+      font-weight:650;
+      margin:18px 0 7px;
+    }
+    .interests{
+      margin:0;
+      padding-left:19px;
+    }
+    .interests li{margin:3px 0}
+
+    /* Education: dense like the reference page */
+    .education-list{
+      display:grid;
+      gap:15px;
+    }
+    .edu{
+      display:grid;
+      grid-template-columns:1fr 112px;
+      gap:18px;
+      align-items:center;
+    }
+    .edu-main{
+      min-width:0;
+    }
+    .edu-school{
+      color:#1c4f7a;
+      font-weight:650;
+      margin-bottom:2px;
+    }
+    .edu-degree{
+      color:#3f3f3f;
+      font-size:14px;
+    }
+    .edu-degree .date{
+      color:var(--muted);
+    }
+    .edu-thumb{
+      width:112px;
+      height:64px;
+      object-fit:cover;
+      border-radius:3px;
+      border:1px solid #e1e1e1;
+    }
+
+    /* Experiences: date at left, content at right, like academic CV */
+    .experience-list{
+      display:grid;
+      gap:20px;
+    }
+    .exp{
+      display:grid;
+      grid-template-columns:118px minmax(0,1fr) 124px;
+      column-gap:17px;
+      align-items:start;
+    }
+    .exp-date{
+      color:#1f5f99;
+      font-weight:600;
+      font-size:13.5px;
+      padding-top:1px;
+      white-space:nowrap;
+    }
+    .exp-title{
+      color:#1c4f7a;
+      font-size:15.5px;
+      font-weight:650;
+      line-height:1.45;
+    }
+    .exp-body{
+      color:#555;
+      font-size:13.8px;
+      margin-top:4px;
+    }
+    .exp-thumb{
+      width:124px;
+      height:72px;
+      object-fit:cover;
+      border-radius:3px;
+      border:1px solid #e1e1e1;
+    }
+
+    /* Placeholder publications are intentionally understated */
+
+    .honors-list{
+      display:grid;
+      gap:13px;
+    }
+    .honor{
+      display:grid;
+      grid-template-columns:92px minmax(0,1fr);
+      gap:16px;
+      align-items:start;
+    }
+    .honor-year{
+      color:#1f5f99;
+      font-weight:650;
+      font-size:13.5px;
+      padding-top:1px;
+    }
+    .honor-title{
+      font-weight:650;
+      color:#2d2d2d;
+    }
+    .honor-meta{
+      color:var(--muted);
+      font-size:13.8px;
+      margin-top:2px;
+    }
+
+    .publication-note{
+      color:var(--muted);
+      font-size:14px;
+      font-style:italic;
+      padding:2px 0 0;
+    }
+
+    .contact-table{
+      display:grid;
+      grid-template-columns:74px 1fr;
+      gap:4px 12px;
+      font-size:14px;
+    }
+    .contact-table .label{color:var(--muted)}
+
+    footer{
+      border-top:1px solid #ededed;
+      color:#888;
+      font-size:12.5px;
+      padding:19px 0 34px;
+    }
+
+    @media (max-width:820px){
+      .topbar{position:static}
+      .nav{
+        justify-content:flex-start;
+        overflow-x:auto;
+        padding:0 2px;
+      }
+      .nav .home{margin-right:6px}
+      .shell{
+        grid-template-columns:1fr;
+        gap:28px;
+        padding-top:30px;
+      }
+      .profile{position:static}
+      .profile-grid{
+        display:grid;
+        grid-template-columns:126px 1fr;
+        gap:20px;
+        align-items:start;
+      }
+      .portrait{
+        width:126px;
+        height:166px;
+        margin:0;
+      }
+      .profile h1{font-size:25px}
+      .edu{grid-template-columns:1fr 105px}
+      .edu-thumb{width:105px;height:62px}
+      .exp{grid-template-columns:108px minmax(0,1fr)}
+      .exp-thumb{display:none}
+    }
+
+    @media (max-width:560px){
+      body{font-size:15px}
+      .page{width:min(100% - 26px,var(--max))}
+      .nav{gap:17px;font-size:13px}
+      .nav a:nth-of-type(5),
+      .nav a:nth-of-type(6){display:none}
+      .profile-grid{
+        grid-template-columns:98px 1fr;
+        gap:16px;
+      }
+      .portrait{
+        width:98px;
+        height:130px;
+      }
+      .profile h1{font-size:23px}
+      .edu{
+        grid-template-columns:1fr;
+      }
+      .edu-thumb{
+        display:none;
+      }
+      .exp{
+        grid-template-columns:1fr;
+        gap:2px;
+      }
+      .exp-date{
+        margin-bottom:1px;
+      }
+      h2{font-size:21px}
+      .about p{text-align:left}
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <nav class="page nav" aria-label="Primary navigation">
+      <a class="home" href="#biography">Zhu Zi-hao</a>
+      <a href="#biography">Biography</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experiences</a>
+      <a href="#honors">Honors</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="page shell">
+    <aside class="profile" aria-label="Profile">
+      <div class="profile-grid">
+        <img class="portrait" src="assets/profile.png" alt="Zhu Zi-hao">
+        <div>
+          <h1>Zhu Zi-hao</h1>
+          <div class="position">Postdoctoral Researcher</div>
+          <div class="affiliation">
+            Department of Pharmacognosy<br>
+            School of Pharmacy<br>
+            Naval Medical University
+          </div>
+          <div class="location">Shanghai, China</div>
+          <div class="email">zh6876@126.com</div>
+          <div class="quicklinks">
+            <a href="mailto:zh6876@126.com">Email</a>
+            <span class="disabled">Scholar</span>
+            <span class="disabled">ORCID</span>
+            <span class="disabled">GitHub</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section id="biography" class="about">
+        <h2>Biography</h2>
+        <p>
+          I am a Postdoctoral Researcher in the Department of Pharmacognosy, School of Pharmacy,
+          Naval Medical University. My research focuses on interactions between medicinal plants
+          and associated microorganisms, particularly the ecological and functional roles of
+          plant-associated microbial communities.
+        </p>
+        <p>
+          My academic training spans Pharmacognosy and Chinese Materia Medica, complemented by
+          professional experience in a hospital pharmacy department. I am interested in integrating
+          pharmacognostic, microbiological, and analytical approaches to investigate medicinal plant
+          resources, plant-associated microbiomes, and bioactive natural products.
+        </p>
+
+        <div class="subhead">Research Interests</div>
+        <ul class="interests">
+          <li>Interactions between medicinal plants and associated microorganisms</li>
+          <li>Pharmacognosy</li>
+          <li>Plant-associated microbiomes</li>
+          <li>Medicinal plant resources and quality evaluation</li>
+          <li>Bioactive natural products from medicinal plants and associated microorganisms</li>
+        </ul>
+      </section>
+
+      <section id="education">
+        <h2>Education</h2>
+        <div class="education-list">
+          <article class="edu">
+            <div class="edu-main">
+              <div class="edu-school">Shanghai University of Traditional Chinese Medicine</div>
+              <div class="edu-degree">
+                Ph.D. in Chinese Materia Medica
+                <span class="date"> · 2020–2023</span>
+              </div>
+            </div>
+            <img class="edu-thumb" src="assets/shanghai-university-tcm.png"
+                 alt="Shanghai University of Traditional Chinese Medicine">
+          </article>
+
+          <article class="edu">
+            <div class="edu-main">
+              <div class="edu-school">Jiangxi University of Chinese Medicine</div>
+              <div class="edu-degree">
+                M.Sc. in Pharmacognosy
+                <span class="date"> · 2016–2019</span>
+              </div>
+            </div>
+            <img class="edu-thumb" src="assets/jiangxi-university-chinese-medicine.png"
+                 alt="Jiangxi University of Chinese Medicine">
+          </article>
+        </div>
+      </section>
+
+      <section id="experience">
+        <h2>Experiences</h2>
+        <div class="experience-list">
+          <article class="exp">
+            <div class="exp-date">2024 – Present</div>
+            <div>
+              <div class="exp-title">Postdoctoral Researcher @ Naval Medical University</div>
+              <div class="exp-body">
+                Department of Pharmacognosy, School of Pharmacy.<br>
+                Research focus: interactions between medicinal plants and associated microorganisms.
+              </div>
+            </div>
+            <img class="exp-thumb" src="assets/naval-medical-university.png"
+                 alt="Naval Medical University">
+          </article>
+
+          <article class="exp">
+            <div class="exp-date">2019 – 2020</div>
+            <div>
+              <div class="exp-title">Department of Pharmacy @ Clifford Hospital</div>
+              <div class="exp-body">
+                Professional experience in the Department of Pharmacy,
+                Clifford Hospital, Guangzhou, Guangdong, China.
+              </div>
+            </div>
+            <img class="exp-thumb" src="assets/clifford-hospital.png"
+                 alt="Clifford Hospital">
+          </article>
+        </div>
+      </section>
+
+
+      <section id="honors">
+        <h2>Honors & Funding</h2>
+        <div class="honors-list">
+          <article class="honor">
+            <div class="honor-year">2026</div>
+            <div>
+              <div class="honor-title">Young Scientists Fund (Category C), National Natural Science Foundation of China (NSFC)</div>
+              <div class="honor-meta">Grant No. 826078213</div>
+            </div>
+          </article>
+
+          <article class="honor">
+            <div class="honor-year">2026</div>
+            <div>
+              <div class="honor-title">Third Prize, Young Scholars' Paper Presentation, Shanghai Botanical Society</div>
+            </div>
+          </article>
+
+          <article class="honor">
+            <div class="honor-year">2025</div>
+            <div>
+              <div class="honor-title">Third Prize, Young Scholars' Paper Presentation, Shanghai Botanical Society</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="publications">
+        <h2>Publications</h2>
+        <div class="publication-note">
+          Selected publications will be added here.
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <div class="contact-table">
+          <div class="label">Email</div>
+          <div><a href="mailto:zh6876@126.com">zh6876@126.com</a></div>
+
+          <div class="label">Website</div>
+          <div><a href="https://zgpt.de5.net/">zgpt.de5.net</a></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="page">
+      © 2026 Zhu Zi-hao · Last updated Aug. 2026
+    </div>
+  </footer>
+</body>
+</html>
